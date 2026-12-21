@@ -8,6 +8,8 @@
   concrete (e.g. a mandatory check before acting) instead of just restating it.
 - When writing or updating `AGENTS.md`, only add information that isn't already obvious from the
   repository itself (e.g. Git LFS tracking is visible in `.gitattributes` and marked on GitHub).
+  In particular, do not duplicate values defined in configuration files (e.g. the supported Python
+  versions in the CI matrix), as copies become outdated; reference the file instead.
 
 ## Chat replies
 
@@ -104,10 +106,10 @@
 
 ## CI failures
 
-- Fix CI failures automatically, iterating until all checks are green — no need to ask first.
+- Fix CI failures automatically, without asking first, and iterate until all checks pass.
 - After a fix for a failing build is merged into the default branch, **automatically** comment the
   Dependabot rebase command on each of Dependabot's open pull requests (without being asked), so
-  their checks re-run on top of the fix instead of staying red. Follow the mandatory steps in
+  their checks run again on top of the fix instead of continuing to fail. Follow the mandatory steps in
   "GitHub comments that @-mention a bot" below.
 
 ## Files synced with other repositories
@@ -131,7 +133,7 @@
     posted after the create call alone.
   - If the body is wrong, edit the comment **once** to the exact intended text (Dependabot does act
     on edited comments) and read it back again. Editing used to fix the body, but has also come
-    back corrupted (twice in a row on #158).
+    back corrupted (twice in a row on fphammerle/docker-postfix#158).
   - If the edited body is still wrong, don't keep re-editing the same way. First re-check whether
     another **automatic** approach is available to fix the comment or re-post it (e.g. another
     tool or API that reaches GitHub without the corruption), and apply it, again with read-back.
